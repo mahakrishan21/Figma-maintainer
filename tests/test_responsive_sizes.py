@@ -24,7 +24,7 @@ class Sizes(unittest.TestCase):
             for opt in ("Tablet 768 portrait (Recommended)", "768 + 1024 landscape", "No tablet",
                         "390: iPhone 12–16 (Recommended)", "375:", "360:", "430:", "multiSelect"):
                 self.assertIn(opt, c, opt)
-            self.assertIn("model 'fable'", c)
+            self.assertIn("no model override (its own Opus)", c); self.assertNotIn("model 'fable'", c)
 
     def test_named_sizes_skip_the_question(self):
         c = ctx(f"Use figma-maintainer: create mobile 375 and tablet 768 versions of {URL}")
@@ -41,7 +41,7 @@ class Sizes(unittest.TestCase):
 
     def test_command_and_skill(self):
         cmd = (ROOT / "commands" / "make-responsive.md").read_text()
-        for s in ("Include a tablet version of this design?", "Which mobile size(s)? Pick 1–3", "430", "360", "375", "`model: fable`"):
+        for s in ("Include a tablet version of this design?", "Which mobile size(s)? Pick 1–3", "430", "360", "375", "no `model` override"):
             self.assertIn(s, cmd)
         sk = (ROOT / "skills" / "responsive-from-desktop" / "SKILL.md").read_text()
         self.assertIn("Several mobile widths", sk); self.assertIn("Mobile <width>", sk)

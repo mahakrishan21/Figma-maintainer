@@ -2,10 +2,13 @@
 
 Newest first. `/figma-maintainer:about` shows the latest three versions.
 
+## 1.39.1 · 27 Nov 2026
+- Fable is no longer used: responsive builds and component/state work run on Opus. Text-only edits stay on Sonnet.
+
 ## 1.39.0 · 27 Nov 2026
 - Responsive jobs ask which sizes before building: tablet (768 portrait, 768 + 1024 landscape, 820/834 or none) and one to three mobile widths (390, 375, 360, 430). Sizes you name, or breakpoints in the client SOP, are used without asking.
 - Extra mobile widths are derived from the first mobile frame, so each added size costs less.
-- Model by job weight is now also set for free-form prompts: Fable for responsive and component/state work, Sonnet for text-only edits, Opus otherwise.
+- Model by job weight is now also set for free-form prompts: Sonnet for text-only edits, Opus otherwise.
 
 ## 1.38.0 · 25 Nov 2026
 - New `/figma-maintainer:check-figma`: shows the connected Figma account (name and email) and asks you to confirm it. It runs by itself before the first Figma job in each conversation, and Figma edits wait until you confirm, so work never runs under the wrong account on a shared setup.

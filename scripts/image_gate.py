@@ -321,12 +321,12 @@ if re.search(BUILD_RX, p) and not re.search(r"\b(desktop only|no (mobile|tablet|
 
 # ---- model by job weight (the Agent tool's `model` when launching figma-maintainer:figma-maintainer)
 if RESP_NOTE or re.search(r"\b(hover|pressed|focus state|states?|variants?|component|interactive|prototype|smart animate)\b", p):
-    MODEL_NOTE = (" MODEL: launch figma-maintainer:figma-maintainer with model 'fable' (responsive build or component/state work: the "
-                  "heaviest jobs).")
+    MODEL_NOTE = (" MODEL: launch figma-maintainer:figma-maintainer with no model override (its own Opus) for this responsive build "
+                  "or component/state work. Never use Fable.")
 else:
     MODEL_NOTE = (" MODEL by job weight when launching figma-maintainer:figma-maintainer: 'sonnet' if the job is only plain text edits "
-                  "(copy, numbers, labels, punctuation); 'fable' for responsive builds or component/state/hover work; otherwise no model "
-                  "(the agent's own Opus).")
+                  "(copy, numbers, labels, punctuation); otherwise no model (the agent's own Opus), including responsive builds and "
+                  "component/state work. Never use Fable.")
 
 SOURCES = [
     ("iStock", r"\bi-?stock\b"),

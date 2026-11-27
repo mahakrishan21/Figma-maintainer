@@ -4,7 +4,7 @@ description: Create or update mobile and tablet versions of a desktop Figma fram
 argument-hint: <desktop frame URL> [mobile 390/375/360/430 | tablet 768/1024 | both] [extra instructions]
 ---
 
-Use the figma-maintainer agent (figma-maintainer:figma-maintainer) in responsive mode for this request. Launch it with `model: fable` (the Agent tool's `model`): responsive builds are the plugin's heaviest work, and the model is chosen by job weight.
+Use the figma-maintainer agent (figma-maintainer:figma-maintainer) in responsive mode for this request. Launch it with no `model` override: the agent's own Opus handles responsive builds (Fable isn't used).
 
 $ARGUMENTS
 

@@ -171,12 +171,14 @@ class ModelRouting(unittest.TestCase):
 
     def test_models_follow_job_weight(self):
         maker = frontmatter(ROOT / "agents" / "figma-maintainer.md")["description"]
-        for word in ("'sonnet'", "'fable'", "Opus"):
+        for word in ("'sonnet'", "Opus"):
             self.assertIn(word, maker)
+        self.assertNotIn("'fable'", maker)
         self.assertEqual(frontmatter(ROOT / "commands" / "apply-comments.md").get("model", "").strip(), "sonnet")
         for cmd in ("apply-comments.md", "client-comment.md"):
             self.assertIn("Model by job weight", (ROOT / "commands" / cmd).read_text(), cmd)
-        self.assertIn("`model: fable`", (ROOT / "commands" / "make-responsive.md").read_text())
+        resp = (ROOT / "commands" / "make-responsive.md").read_text()
+        self.assertIn("no `model` override", resp); self.assertNotIn("model: fable", resp)
 
     def test_fast_run_is_opt_in(self):
         apply = (ROOT / "commands" / "apply-comments.md").read_text()
