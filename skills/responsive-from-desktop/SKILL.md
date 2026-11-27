@@ -1,7 +1,7 @@
 ---
 disable-model-invocation: true
 name: responsive-from-desktop
-description: Create or update the mobile (390px) and tablet (768px) versions of an approved desktop Figma frame. Adapts the desktop design (stacking, navigation, type scaling, touch targets, content priority) and reuses its styles, components and assets instead of redesigning. Use only when explicitly asked to create or update mobile or tablet frames, or run /figma-maintainer:responsive-from-desktop.
+description: Create or update the mobile and tablet versions (the sizes the task's Breakpoints line names; 390 and 768 by default) of an approved desktop Figma frame. Adapts the desktop design (stacking, navigation, type scaling, touch targets, content priority) and reuses its styles, components and assets instead of redesigning. Use only when explicitly asked to create or update mobile or tablet frames, or run /figma-maintainer:responsive-from-desktop.
 ---
 
 # Responsive design: desktop to mobile and tablet
@@ -19,10 +19,11 @@ The desktop design is the source of truth. Adapt it to mobile and tablet; don't 
 
 ## Scope and canvas
 - **Only when asked:** create mobile or tablet frames only when the request explicitly asks for them. A general "should be responsive" note in a design brief isn't a request for frames; design desktop only and offer the other sizes. (correction, 2026-10-14)
-- **Breakpoints:** "mobile" means 390 only; "tablet" means 768 only; "mobile and tablet", "both" or an explicit "make it responsive" request for this frame means both. Use any other width the user names.
+- **Breakpoints:** build exactly the widths in the task's `Breakpoints:` line (the caller asks the user: tablet 768 / 768 + 1024 landscape / 820 or 834 / none; mobile one to three of 390 / 375 / 360 / 430). With no Breakpoints line: "mobile" means 390, "tablet" means 768, "both" or "make it responsive" means both.
+- **Several mobile widths:** build the first mobile size fully, then derive each other mobile width from it (duplicate, resize, fix wraps, overflow and image crops), never from the desktop again. Same for a second tablet width (1024 landscape from 768, keeping more of the desktop layout).
 - **Updating, not creating:** if a mobile or tablet frame already exists for this desktop frame, update that frame to match the desktop instead of making a new one.
 - Height is auto and grows with the content. Never crop or hide content to fit a height.
-- **Names:** `[desktop name] — Tablet 768`, `[desktop name] — Mobile 390`, `[desktop name] — Mobile Menu`. If the client notes set a naming or placement convention, follow it instead.
+- **Names:** `[desktop name] — Tablet <width>`, `[desktop name] — Mobile <width>` (for example `— Mobile 375`), `[desktop name] — Mobile Menu`. If the client notes set a naming or placement convention, follow it instead.
 - **Placement:** to the right of the desktop frame with a 120px gap: tablet first, then mobile, then the mobile menu. Align their tops with the desktop frame.
 
 ## Step 1: read and map the desktop frame
@@ -34,10 +35,10 @@ The desktop design is the source of truth. Adapt it to mobile and tablet; don't 
 
 ## Step 2: global rules
 
-| | Tablet 768 | Mobile 390 |
+| | Tablet (768–1024) | Mobile (360–430) |
 |---|---|---|
-| Side padding | 32px (40px if the desktop uses an 8px base with big margins) | 20px (16px with a 4px base) |
-| Content width | 704px | 350px |
+| Side padding | 32px (40px if the desktop uses an 8px base with big margins; 48px at 1024) | 20px (16px with a 4px base, and always 16px at 360) |
+| Content width | width − 2 × padding (704 at 768) | width − 2 × padding (350 at 390, 335 at 375, 328 at 360) |
 | Grids | 3–4 columns become 2. 2 columns stay 2 unless that crowds the text, then stack. Text-and-image pairs stay side by side when each side is at least 320px; otherwise stack. | Everything stacks into one column, in desktop reading order |
 | Section vertical padding | about 25–30% less (120 → 88, 96 → 72, 64 → 48) | about 40–50% less (120 → 64, 96 → 56, 64 → 40) |
 | Gaps between items | from the desktop scale, a step down when needed | 16–24px from the desktop scale |

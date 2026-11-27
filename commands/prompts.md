@@ -47,6 +47,7 @@ Examples:
 - `Use figma-maintainer: <url> — update the existing mobile frame to match the latest desktop`
 - `Use figma-maintainer: <url> — make mobile; use accordions for the FAQ and stack the pricing cards`
 - `/figma-maintainer:make-responsive <url> mobile | tablet | both`
+- **Sizes:** it asks which tablet (768 / 768 + 1024 landscape / 820–834 / none) and which one to three mobile widths (390 / 375 / 360 / 430). Name them to skip the question: `— mobile 390 and 375, tablet 768`. A client SOP with breakpoints (e.g. Digital Drive) is used without asking.
 
 ### Components and states
 - `Use figma-maintainer: <url> — make the primary button hover darker using the existing colour styles`

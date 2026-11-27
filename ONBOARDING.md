@@ -66,6 +66,9 @@ Use figma-maintainer: KHL — <frame link> — replace the hero heading with "�
 Use figma-maintainer: LSD — <frame link> — apply this client feedback, copy word for word: <paste email>
 Use figma-maintainer: I got a client comment
 Use figma-maintainer: <desktop frame link> — make the mobile and tablet versions
+```
+It asks which sizes: tablet (768, 768 + 1024 landscape, 820/834 or none) and one to three mobile widths (390, 375, 360, 430). Name them to skip the question, e.g. `— mobile 390 and 375, tablet 768`.
+```
 Use figma-maintainer: Consistency Audit <frame link>
 ```
 More examples: `/figma-maintainer:prompts`.

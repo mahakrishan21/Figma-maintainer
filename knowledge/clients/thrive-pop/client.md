@@ -58,6 +58,7 @@
 - Prototype expectations: <not set>  (click-through links? hover states?)
 
 ## 8. Handoff and reporting
+- Delivery tool: E2M's Figma (work and deliver in E2M's Figma files, not the client's account)
 - Developer handoff: <not set>  (annotations, specs, asset export)
 - Slack update: short bullets, the updated link, and questions for the client  (team default)
 - Usage/cost reporting: internal only  (team default)
@@ -66,7 +67,7 @@
 - <not set>
 
 ## 10. Rule log
-- <YYYY-MM-DD — rule — source>
+- 2026-11-27 — Delivery tool is E2M's Figma — user (PIPP horticulture session)
 
 ## teaming.rocks projects (read-only snapshot 2026-10-14)
 - Liberty Floor — To Do · teaming agency: Thrive POP - Web

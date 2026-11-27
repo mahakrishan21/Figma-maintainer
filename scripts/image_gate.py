@@ -293,6 +293,41 @@ if not is_job:
         emit(CLIENT_CTX + SLACK)
     sys.exit(0)
 
+# ---- responsive builds: which device sizes (asked unless the prompt or the client SOP sets them)
+SIZE_QUESTION = (
+    "ask the user with AskUserQuestion, two questions in one call: "
+    "(1) 'Include a tablet version of this design?' (single choice): 'Tablet 768 portrait (Recommended)' (iPad standard) / "
+    "'Tablet 768 + 1024 landscape' / 'Tablet 820 or 834 (newer iPads)' / 'No tablet'; "
+    "(2) 'Which mobile size(s)? Pick 1–3' (multiSelect): '390: iPhone 12–16 (Recommended)' / '375: iPhone SE and mini, the classic baseline' / "
+    "'360: most common Android width' / '430: large phones (Pro Max, Plus)'. "
+    "Then pass 'Breakpoints: Tablet <width(s) or none> · Mobile <width(s)>' to the agent, which builds the first mobile size fully "
+    "and derives any other mobile widths from it.")
+BUILD_RX = (r"\b(make|create|build|design|add|generate|do|need)\b[^.\n]{0,50}\b(responsive|mobile|tablet)\b"
+            r"|\bresponsive\s+(version|design|frames?|views?|layouts?)\b|/figma-maintainer:make-responsive\b")
+SIZES_NAMED = re.search(r"(?<![\w=:/-])(3[2-9]\d|4[0-3]\d|7[5-9]\d|8[0-4]\d|10[0-2]\d)(\s*px)?(?![\w:/-])", p)
+RESP_NOTE = ""
+if re.search(BUILD_RX, p) and not re.search(r"\b(desktop only|no (mobile|tablet|responsive))\b", p):
+    sop_bp = None
+    if CLIENT:
+        _proj = CLIENT[1] if CLIENT[1] and not CLIENT[1].name.startswith("task-") else None
+        sop_bp = sop_line(CLIENT[0], _proj, r"Breakpoints")
+    if sop_bp and not sop_bp.startswith("<") and re.search(r"\d{3}", sop_bp):
+        RESP_NOTE = (f" RESPONSIVE SIZES: the client SOP sets the breakpoints ({sop_bp}). Use them without asking, tell the user in one line, "
+                     "and pass them to the agent as 'Breakpoints: …'.")
+    elif SIZES_NAMED:
+        RESP_NOTE = " RESPONSIVE SIZES: the prompt names the width(s); pass exactly those as 'Breakpoints: …'. Don't ask about sizes."
+    else:
+        RESP_NOTE = " RESPONSIVE SIZES: before launching the agent, " + SIZE_QUESTION
+
+# ---- model by job weight (the Agent tool's `model` when launching figma-maintainer:figma-maintainer)
+if RESP_NOTE or re.search(r"\b(hover|pressed|focus state|states?|variants?|component|interactive|prototype|smart animate)\b", p):
+    MODEL_NOTE = (" MODEL: launch figma-maintainer:figma-maintainer with model 'fable' (responsive build or component/state work: the "
+                  "heaviest jobs).")
+else:
+    MODEL_NOTE = (" MODEL by job weight when launching figma-maintainer:figma-maintainer: 'sonnet' if the job is only plain text edits "
+                  "(copy, numbers, labels, punctuation); 'fable' for responsive builds or component/state/hover work; otherwise no model "
+                  "(the agent's own Opus).")
+
 SOURCES = [
     ("iStock", r"\bi-?stock\b"),
     ("Adobe Stock", r"\badobe\s*stock\b"),
@@ -319,7 +354,7 @@ if not CLIENT:
             "Also apply §3 'Delivery tool (Figma)' (remind if it's the client's own Figma account). Pass 'Client: <name>' and "
             "'Image/video source: …' to the figma-maintainer agent. If the source is iStock, first run "
             "python3 -I ~/.claude/figma-maintainer/scripts/istock_fetch.py --check and, if it prints 'iStock setup needed', tell the user the reason "
-            "and the fix and ask whether to fix it now, use another source, or continue without iStock." + QA_NOTE)
+            "and the fix and ask whether to fix it now, use another source, or continue without iStock." + QA_NOTE + RESP_NOTE + MODEL_NOTE)
     if SLACK:
         msg += " ALSO, after the job: " + SLACK
     emit(msg, account=True)
@@ -363,7 +398,7 @@ else:
            "If the project or client notes (~/.claude/figma-maintainer/clients/<client>/<project>.md and client.md; find them with grep -rl <fileKey>) list a preferred source, mark it '(Recommended)'. "
            "Do not proceed until the user answers. Then pass the answer to the figma-maintainer agent as 'Image/video source: …'. "
            "If they pick iStock, first run " + ISTOCK_CHECK + "; if it prints 'iStock setup needed', " + ISTOCK_ASK)
-msg += QA_NOTE
+msg += RESP_NOTE + MODEL_NOTE + QA_NOTE
 if SLACK:
     msg = msg + " ALSO, after the job: " + SLACK
 emit(CLIENT_CTX + msg, account=True)

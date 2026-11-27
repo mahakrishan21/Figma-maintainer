@@ -85,6 +85,10 @@ General rules for any client's file. One line each. Client-specific rules go in 
 
 ## Responsive builds (2026-10-14)
 - `node.clone()` of a frame inside a SECTION lands on the page, not the section: `section.appendChild(clone)` and set x/y relative to the section afterwards.
+- After any `clone()` or `appendChild` to a page, walk the copy's parents to its PAGE and return that page id: every `use_figma` call starts on the file's first page, and a copy can end up there instead of beside its source (PIPP: the HOME V2 copy was found on "Cover", and the REST page snapshot never showed it). (2026-11-27, cause not proven)
+- Addressing a fresh `clone()` by the source ids: every plain (non-instance) descendant got the source number plus one constant offset (the root differed by 2). Check it once with a parallel walk in the clone script, then use `<session>:<n+offset>` in later scripts. (2026-11-27)
+- Cards that look identical can differ inside: sibling blog cards had their two child frames in reverse order, and their layer order was not their left-to-right order (absolute children). Find children by name and order cards by x before turning them into auto layout. (2026-11-27)
+- Equal-height card rows: put two cards in a HUG row and set both to FILL height; they stretch to the taller one, instance cards included. `rescale()` works on top-level instances whose children have no scale constraints (image tiles, marquee). (2026-11-27)
 - When adapting by script, base every layout decision on the desktop widths/heights captured before any resize (FILL children shrink as soon as the parent does).
 - Before resizing, pin absolute children with constraints: card/panel backgrounds STRETCH (or SCALE when margins are large), small icons MIN/MAX by their third. Otherwise backgrounds and icons are left behind or overflow.
 - Run an overflow check (absoluteBoundingBox vs frame width, skipping clipped parents) on every new breakpoint frame before reporting.

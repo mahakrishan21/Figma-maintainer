@@ -397,7 +397,7 @@ A client's `task-<name>.md` applies **only to that client**. **Scope is always t
 | `/figma-maintainer:read-comments <url>` | List the comments on a frame, matched to their layers |
 | `/figma-maintainer:apply-comments <url>` | Apply the comments on a frame (latest round) |
 | `/figma-maintainer:qa [latest\|job\|links] [since …] [check: …]` | QA one task on its own, including manual work |
-| `/figma-maintainer:make-responsive <url> [mobile\|tablet\|both]` | Mobile and tablet versions of a desktop frame |
+| `/figma-maintainer:make-responsive <url> [mobile\|tablet\|both] [sizes]` | Mobile and tablet versions of a desktop frame. Asks which sizes unless you name them or the client SOP sets them: tablet 768 / 768 + 1024 / 820–834 / none; mobile one to three of 390 / 375 / 360 / 430 |
 | `/figma-maintainer:make-inner-page <homepage url> <page> [— copy: …] [— images: …]` | A new desktop inner page in the homepage's exact style, next to the homepage |
 | `/figma-maintainer:components-and-interactions` | Guide for hover, variant and prototype changes |
 | `/figma-maintainer:consistency-audit <url>` | Read-only consistency audit |

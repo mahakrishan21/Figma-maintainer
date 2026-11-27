@@ -14,6 +14,7 @@ Client: Thrive POP (see client.md in this folder) · teaming project: <not set>
   - "Products overview Page - 10 Aug 2026" `1608:2470`: dated versions 2138:248 (10 Aug), 3043:32 (12 Aug), 3749:4219 (8 Oct), 4084:186 (23 Oct), 4210:532 (27 Oct, latest)
   - "Learn Overview Page " `1444:930` (Resources): … 4130:10458 (23 Oct), 4176:1242 (26 Oct), 4210:2428 (27 Oct, latest)
   - "Component": main components, e.g. products grid set 4089:8421 and room planner hover-card sets 4176:1850 / 4176:1911
+  - "🏠HOME" `905:1663`: HOME | 16 Jun `905:385`, Homepage 12 Aug `2341:200`, 31 Aug `2829:650`, 17 Sep `3157:1919`, 28 Sep `3376:1508`, "HOME V2 - 27 Nov 2026" `4888:1506` (latest; the frame the user linked on 2026-11-27); responsive frames to its right: Tablet 768 `4898:1370`, Mobile 390 `4898:1979`, Mobile Menu `4902:1763` (built 2026-11-27, layout only; the 18 Proxima Nova headings wait for a font pass); main component section "Component 16 Jun" `905:799` (from the file, 2026-11-27)
 - Observed file convention (not a stated rule, 2026-10-27): dated copies side by side at y=0, each with a "Group N" date label (Poppins Bold) about 300 px above
 - Approved originals (never edit): <not set>
 - Latest round: 2026-10-26 comments, applied 2026-10-27 (27 Oct frames)
@@ -40,7 +41,7 @@ Client: Thrive POP (see client.md in this folder) · teaming project: <not set>
 
 ## 7. Fonts
 - Licensed / available: <not set>
-- Missing in Figma (needs designer fix): Proxima Nova Regular / Black / Black Extra Bold can't load in the plugin runtime (2026-10-27)
+- Missing in Figma (needs designer fix): Proxima Nova Regular / Black / Black Extra Bold can't load in the plugin runtime (2026-10-27). Re-checked 2026-11-27 on HOME V2 `4888:1506`: Regular / Black / Extrabold still fail and no Proxima family is available to the connector; 18 heading layers use it, so tablet and mobile versions wait for the font (from the file, 2026-11-27)
 
 ## 8. Open decisions / client questions
 - 2026-10-27 — tracked-bench render for the Single-Level Benches card — client
@@ -49,3 +50,4 @@ Client: Thrive POP (see client.md in this folder) · teaming project: <not set>
 
 ## 9. Change log
 - 2026-10-27 — 26 Oct comment round — Products 27 Oct (4,500+, render placeholder), Resources 27 Oct (checks + bullet annotation) — https://www.figma.com/design/WPngWeQUBbuZvFsy19YXWf/?node-id=4210-532 · https://www.figma.com/design/WPngWeQUBbuZvFsy19YXWf/?node-id=4210-2428
+- 2026-11-27 — HOME V2 tablet 768 + mobile 390 + mobile menu built from the desktop (layout only; headings wait for the Proxima Nova font pass) — https://www.figma.com/design/WPngWeQUBbuZvFsy19YXWf/?node-id=4898-1370 · https://www.figma.com/design/WPngWeQUBbuZvFsy19YXWf/?node-id=4898-1979 · https://www.figma.com/design/WPngWeQUBbuZvFsy19YXWf/?node-id=4902-1763
